@@ -19,6 +19,8 @@ Optional:
             - record_expiration (optional, block):
                 - days (optional)
                 - expiration (required)
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -44,6 +46,9 @@ EOT
         })))
       })))
     })))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 

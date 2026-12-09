@@ -42,5 +42,12 @@ resource "aws_s3_bucket_metadata_configuration" "s3_bucket_metadata_configuratio
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
